@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis XV Años - Sofía</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variables de colores premium basados en el vestido */
+        :root {
+            --sage-dark: #7a9480;
+            --sage-main: #9fbba6;
+            --sage-light: #dbe7dd;
+            --sage-bg: #f2f7f3;
+            --gold-dark: #b38b36;
+            --gold-main: #d4af37;
+            --gold-light: #f9f1d8;
+            --text-main: #2c3e30;
+        }
+
+        body {
+            background-color: var(--sage-bg);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            /* Fondo con gradiente sutil simulando el brillo del tul */
+            background-image: radial-gradient(circle at 50% 0%, var(--gold-light) 0%, transparent 40%),
+                              radial-gradient(circle at 50% 100%, var(--sage-light) 0%, var(--sage-bg) 60%);
+            background-attachment: fixed;
+        }
+
+        /* Tipografías Ultra Elegantes */
+        .font-script {
+            font-family: 'Pinyon Script', cursive; /* Fuente más refinada que Great Vibes */
+        }
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Utilidad para usar toda la pantalla del móvil, incluso con las barras de navegación */
+        .min-h-dvh {
+            min-height: 100dvh;
+        }
+
+        /* Textos con gradiente dorado fino */
+        .text-gold {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-main) 50%, #fcf6ba 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Líneas divisorias finas */
+        .divider {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--gold-main), transparent);
+            margin: 2rem auto;
+        }
+
+        /* Botones fantasma elegantes */
+        .btn-elegant {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--gold-main);
+            color: var(--text-main);
+            background: transparent;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+        .btn-elegant:hover {
+            background: var(--gold-main);
+            color: white;
+            box-shadow: 0 10px 20px -10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Animaciones para "destellos" de magia */
+        .sparkle {
+            position: fixed;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 8px 1px rgba(212, 175, 55, 0.6);
+            animation: float-up linear forwards;
+            z-index: 0;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Flecha animada */
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 2s infinite ease-in-out;
+        }
+
+        /* Fade-in al scrollear */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo premium para el contador */
+        .countdown-box {
+            border: 1px solid rgba(159, 187, 166, 0.3);
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[var(--sage-main)] selection:text-white">
+
+    <!-- Contenedor de destellos -->
+    <div id="sparkle-container"></div>
+
+    <!-- Contenedor Principal (Centrado para escritorio, full width en móvil) -->
+    <main class="max-w-md mx-auto w-full relative z-10 shadow-2xl shadow-[var(--sage-light)] bg-white/30 backdrop-blur-sm">
+
+        <!-- SECCIÓN 1: PORTADA (100% Alto de la pantalla) -->
+        <section class="min-h-dvh flex flex-col justify-between items-center py-12 px-6 relative">
+            <div class="w-full text-center mt-8 reveal active">
+                <p class="font-serif italic text-xl md:text-2xl text-[var(--sage-dark)] tracking-wider">Mis</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-light tracking-[0.3em] text-[var(--gold-dark)] mt-2">XV AÑOS</h2>
+            </div>
+            
+            <div class="text-center w-full reveal active" style="transition-delay: 0.2s;">
+                <h1 class="font-script text-8xl md:text-9xl text-[var(--sage-main)] leading-none drop-shadow-sm py-4">
+                    Sofía
+                </h1>
+            </div>
+
+            <div class="text-center w-full reveal active" style="transition-delay: 0.4s;">
+                <p class="font-serif text-2xl tracking-[0.2em] text-[var(--text-main)] mb-12">15 • 10 • 2026</p>
+                
+                <a href="#detalles" class="inline-block text-[var(--gold-main)] animate-bounce-subtle p-4">
+                    <i class="fa-solid fa-chevron-down text-2xl opacity-70"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: FRASE Y CONTADOR -->
+        <section id="detalles" class="py-20 px-8 text-center bg-white/40">
+            <div class="reveal">
+                <i class="fa-solid fa-quote-left text-2xl text-[var(--sage-light)] mb-4"></i>
+                <p class="font-serif text-xl md:text-2xl leading-relaxed text-[var(--text-main)] italic px-4">
+                    "Hay momentos en la vida que imaginamos, soñamos y esperamos con mucha ilusión. Hoy quiero compartir este gran día contigo."
+                </p>
+            </div>
+
+            <div class="divider reveal"></div>
+
+            <div class="reveal">
+                <h3 class="font-serif text-sm uppercase tracking-[0.3em] text-[var(--gold-dark)] mb-8">Faltan</h3>
+                
+                <!-- Contador -->
+                <div class="flex justify-center gap-3 md:gap-4">
+                    <div class="countdown-box flex-1 py-4 rounded-xl flex flex-col items-center">
+                        <span id="days" class="font-serif text-3xl md:text-4xl text-[var(--sage-dark)] font-light">00</span>
+                        <span class="font-sans text-[9px] uppercase tracking-widest text-gray-500 mt-1">Días</span>
+                    </div>
+                    <div class="countdown-box flex-1 py-4 rounded-xl flex flex-col items-center">
+                        <span id="hours" class="font-serif text-3xl md:text-4xl text-[var(--sage-dark)] font-light">00</span>
+                        <span class="font-sans text-[9px] uppercase tracking-widest text-gray-500 mt-1">Hrs</span>
+                    </div>
+                    <div class="countdown-box flex-1 py-4 rounded-xl flex flex-col items-center">
+                        <span id="minutes" class="font-serif text-3xl md:text-4xl text-[var(--sage-dark)] font-light">00</span>
+                        <span class="font-sans text-[9px] uppercase tracking-widest text-gray-500 mt-1">Min</span>
+                    </div>
+                    <div class="countdown-box flex-1 py-4 rounded-xl flex flex-col items-center">
+                        <span id="seconds" class="font-serif text-3xl md:text-4xl text-[var(--sage-dark)] font-light">00</span>
+                        <span class="font-sans text-[9px] uppercase tracking-widest text-gray-500 mt-1">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: UBICACIONES -->
+        <section class="py-20 px-8 text-center">
+            <h3 class="font-script text-5xl md:text-6xl text-gold mb-16 reveal">Dónde & Cuándo</h3>
+            
+            <!-- Ceremonia -->
+            <div class="mb-16 reveal relative">
+                <div class="absolute inset-0 bg-[var(--sage-light)] opacity-20 blur-2xl rounded-full"></div>
+                <i class="fa-solid fa-church text-4xl text-[var(--sage-main)] mb-6"></i>
+                <h4 class="font-serif text-2xl md:text-3xl text-[var(--text-main)] mb-2">Ceremonia Religiosa</h4>
+                <p class="font-sans font-light tracking-widest text-[var(--gold-dark)] mb-4">5:00 PM</p>
+                <p class="font-sans font-medium text-sm text-[var(--text-main)] mb-1">Parroquia de San Miguel Arcángel</p>
+                <p class="font-sans font-light text-xs text-gray-500 mb-8 px-4">Av. Principal 123, Colonia Centro</p>
+                <a href="#" class="btn-elegant">
+                    Ver Mapa <i class="fa-solid fa-location-dot ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Recepción -->
+            <div class="reveal relative">
+                <div class="absolute inset-0 bg-[var(--gold-light)] opacity-30 blur-2xl rounded-full"></div>
+                <i class="fa-solid fa-champagne-glasses text-4xl text-[var(--sage-main)] mb-6"></i>
+                <h4 class="font-serif text-2xl md:text-3xl text-[var(--text-main)] mb-2">Recepción</h4>
+                <p class="font-sans font-light tracking-widest text-[var(--gold-dark)] mb-4">8:00 PM</p>
+                <p class="font-sans font-medium text-sm text-[var(--text-main)] mb-1">Salón "Jardín Encantado"</p>
+                <p class="font-sans font-light text-xs text-gray-500 mb-8 px-4">Calle de las Flores 456, Hacienda</p>
+                <a href="#" class="btn-elegant">
+                    Ver Mapa <i class="fa-solid fa-location-dot ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: DETALLES IMPORTANTES -->
+        <section class="py-20 px-8 text-center bg-white/40">
+            <!-- Vestimenta -->
+            <div class="mb-16 reveal">
+                <h3 class="font-script text-5xl md:text-6xl text-[var(--sage-main)] mb-8">Dress Code</h3>
+                <i class="fa-solid fa-user-tie text-3xl text-[var(--gold-main)] mb-4"></i>
+                <p class="font-serif text-2xl text-[var(--text-main)] mb-2">Formal</p>
+                <div class="w-12 h-[1px] bg-[var(--gold-main)] mx-auto my-4"></div>
+                <p class="font-sans font-light text-xs text-gray-600 leading-relaxed px-4">
+                    Me encantaría que respetaras mi color.<br>
+                    Por favor, reserva el <span class="font-medium text-[var(--sage-dark)]">Verde Salvia</span> para mí.
+                </p>
+            </div>
+
+            <!-- Regalos -->
+            <div class="reveal">
+                <h3 class="font-script text-5xl md:text-6xl text-[var(--sage-main)] mb-8">Regalos</h3>
+                <i class="fa-solid fa-envelope-open-text text-3xl text-[var(--gold-main)] mb-4"></i>
+                <p class="font-serif text-2xl text-[var(--text-main)] mb-2">Lluvia de Sobres</p>
+                <div class="w-12 h-[1px] bg-[var(--gold-main)] mx-auto my-4"></div>
+                <p class="font-sans font-light text-xs text-gray-600 leading-relaxed px-4">
+                    El mejor regalo que puedo recibir es tu presencia,<br>
+                    pero si deseas tener un detalle conmigo,<br>
+                    habrá un buzón en la recepción.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: RSVP -->
+        <section class="py-24 px-8 text-center bg-[var(--sage-main)] text-white relative overflow-hidden">
+            <!-- Decoración de fondo -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+            
+            <div class="relative z-10 reveal">
+                <h3 class="font-script text-5xl md:text-6xl mb-6">Asistencia</h3>
+                <p class="font-sans font-light text-sm mb-10 opacity-90">
+                    Confirma tu asistencia antes del<br>
+                    <strong class="font-medium">1 de Octubre</strong>
+                </p>
+                
+                <a href="https://wa.me/521234567890?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Sofía.%20Mi%20nombre%20es:%20" 
+                   target="_blank"
+                   class="inline-flex items-center justify-center px-8 py-4 bg-white text-[var(--sage-dark)] rounded-full font-sans font-medium text-xs uppercase tracking-widest shadow-xl hover:scale-105 transition-transform duration-300">
+                    <i class="fa-brands fa-whatsapp text-xl mr-3 text-green-500"></i> Confirmar Asistencia
+                </a>
+            </div>
+        </section>
+        
+        <!-- FOOTER -->
+        <footer class="py-8 text-center">
+            <p class="font-script text-4xl text-gold pb-4 reveal">¡Te espero!</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. CONFIGURACIÓN DE FECHA PARA LA CUENTA REGRESIVA ---
+        const countDownDate = new Date("Oct 15, 2026 17:00:00").getTime();
+
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // --- 2. EFECTO DE DESTELLOS MAGNÉTICOS SUTILES ---
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            // Tamaño aún más delicado
+            const size = Math.random() * 3 + 1; 
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            
+            sparkle.style.left = `${Math.random() * 100}vw`;
+            
+            const duration = Math.random() * 4 + 6; 
+            sparkle.style.animationDuration = `${duration}s`;
+            
+            document.getElementById('sparkle-container').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, duration * 1000);
+        }
+
+        // Crear destellos cada 400ms para no saturar
+        setInterval(createSparkle, 400);
+
+        // --- 3. ANIMACIÓN DE APARICIÓN SUAVE AL HACER SCROLL (Reveal) ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            // Evitar animar los que ya están visibles en la portada
+            if(!el.classList.contains('active')) {
+                revealOnScroll.observe(el);
+            }
+        });
+    </script>
+</body>
+</html>
